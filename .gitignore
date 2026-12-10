@@ -1,0 +1,29 @@
+# 환경 변수 및 비밀 설정
+.env
+.env.*
+!.env.example
+*.local
+
+# 비밀 키/인증서
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+credentials.json
+
+# 운영체제/에디터 파일
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 로그 및 임시 파일
+*.log
+*.tmp
+*.temp
+
+# 빌드/의존성 폴더
+node_modules/
+dist/
+build/

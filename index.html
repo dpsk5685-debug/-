@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>프로젝트 관리</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">WINTER WORKSPACE</p>
+          <h1>프로젝트 관리</h1>
+          <p class="subtitle">진행 중인 프로젝트를 한곳에서 정리해 보세요.</p>
+        </div>
+        <div class="project-count" aria-live="polite">
+          <strong id="projectCount">0</strong>
+          <span>개의 프로젝트</span>
+        </div>
+      </header>
+
+      <section class="content-grid">
+        <section class="card form-card" aria-labelledby="formTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PROJECT</p>
+              <h2 id="formTitle">새 프로젝트 등록</h2>
+            </div>
+            <button id="cancelEditButton" class="text-button hidden" type="button">취소</button>
+          </div>
+
+          <form id="projectForm">
+            <label for="projectName">프로젝트 이름</label>
+            <input id="projectName" name="name" type="text" maxlength="50" placeholder="예: 개인 포트폴리오 만들기" required />
+
+            <label for="projectDescription">프로젝트 설명 <span>(선택)</span></label>
+            <textarea id="projectDescription" name="description" rows="5" maxlength="200" placeholder="프로젝트의 목표나 내용을 간단히 적어 주세요."></textarea>
+
+            <button id="submitButton" class="primary-button" type="submit">프로젝트 등록</button>
+          </form>
+        </section>
+
+        <section class="card list-card" aria-labelledby="listTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR PROJECTS</p>
+              <h2 id="listTitle">프로젝트 목록</h2>
+            </div>
+          </div>
+          <div id="projectList" class="project-list" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <section id="taskSection" class="card task-card hidden" aria-labelledby="taskTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TASKS</p>
+            <h2 id="taskTitle">할 일 관리</h2>
+            <p id="selectedProjectName" class="selected-project-name"></p>
+          </div>
+          <button id="cancelTaskEditButton" class="text-button hidden" type="button">취소</button>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <div class="task-form-grid">
+            <div>
+              <label for="taskName">할 일 이름</label>
+              <input id="taskName" type="text" maxlength="80" placeholder="예: 메인 화면 디자인하기" required />
+            </div>
+            <div>
+              <label for="taskAssignee">담당자</label>
+              <input id="taskAssignee" type="text" maxlength="30" placeholder="예: 김민수" required />
+            </div>
+            <div>
+              <label for="taskDueDate">마감일</label>
+              <input id="taskDueDate" type="date" required />
+            </div>
+            <div>
+              <label for="taskStatus">진행 상태</label>
+              <select id="taskStatus">
+                <option value="todo">할 일</option>
+                <option value="in-progress">진행 중</option>
+                <option value="done">완료</option>
+              </select>
+            </div>
+          </div>
+          <button id="taskSubmitButton" class="primary-button task-submit-button" type="submit">할 일 등록</button>
+        </form>
+
+        <div id="taskList" class="task-board" aria-live="polite"></div>
+
+        <div class="calendar-panel">
+          <div class="calendar-header">
+            <div>
+              <p class="eyebrow">DEADLINES</p>
+              <h2>마감일 달력</h2>
+            </div>
+            <div class="calendar-navigation">
+              <button id="previousMonthButton" class="calendar-nav-button" type="button" aria-label="이전 달">‹</button>
+              <strong id="calendarMonth"></strong>
+              <button id="nextMonthButton" class="calendar-nav-button" type="button" aria-label="다음 달">›</button>
+            </div>
+          </div>
+          <div id="calendar" class="calendar" aria-label="마감일 달력"></div>
+          <div class="calendar-task-heading">
+            <h3 id="calendarSelectedDate">날짜를 선택해 주세요</h3>
+          </div>
+          <div id="calendarTaskList" class="calendar-task-list" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <template id="projectTemplate">
+      <article class="project-item">
+        <div class="project-info">
+          <h3 class="project-name"></h3>
+          <p class="project-description"></p>
+          <time class="project-date"></time>
+        </div>
+        <div class="project-actions">
+          <button class="task-button" type="button">할 일</button>
+          <button class="edit-button" type="button">수정</button>
+          <button class="delete-button" type="button">삭제</button>
+        </div>
+      </article>
+    </template>
+
+    <template id="taskTemplate">
+      <article class="task-item">
+        <div class="task-main">
+          <h3 class="task-name"></h3>
+          <div class="task-meta">
+            <span class="task-assignee"></span>
+            <span class="task-due-date"></span>
+          </div>
+        </div>
+        <div class="task-actions">
+          <span class="task-status"></span>
+          <button class="advance-task-button" type="button">다음 단계</button>
+          <button class="task-edit-button" type="button">수정</button>
+          <button class="task-delete-button" type="button">삭제</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
